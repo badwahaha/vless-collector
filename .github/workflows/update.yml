@@ -36,8 +36,8 @@ jobs:
       - name: Collect and test
         env:
           XRAY_BIN: xray
-          TEST_CONCURRENCY: "80"
-          TEST_TIMEOUT: "6"
+          TEST_CONCURRENCY: "30"
+          TEST_TIMEOUT: "12"
           MAX_TEST: "0"
           REPO_SLUG: ${{ github.repository }}
         run: python main.py
