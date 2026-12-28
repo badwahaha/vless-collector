@@ -4,18 +4,18 @@ Auto-collected **VLESS** configs, deduplicated, cleaned, and **tested through xr
 so only nodes that actually pass traffic are published. Updates every hour via
 GitHub Actions.
 
-**Last update:** 2026-12-22 12:18 UTC
-**Working nodes:** 66  |  **Fastest:** 104 ms
+**Last update:** 2026-12-28 10:53 UTC
+**Working nodes:** 622  |  **Fastest:** 9999 ms
 
 ## Subscription
 
 Import this URL into v2rayNG / v2rayN / nekoray / sing-box (base64 subscription):
 
 ```
-https://raw.githubusercontent.com/mehrtat/vless-collector/main/sub.txt
+https://raw.githubusercontent.com/badwahaha/vless-collector/main/sub.txt
 ```
 
-Or the plain list (one config per line): `https://raw.githubusercontent.com/mehrtat/vless-collector/main/vless.txt`
+Or the plain list (one config per line): `https://raw.githubusercontent.com/badwahaha/vless-collector/main/vless.txt`
 
 ## How it works
 
