@@ -53,7 +53,10 @@ def _curl_through(http_port):
         resp = opener.open(TEST_URL, timeout=TIMEOUT)
         if resp.status in (204, 200):
             return int((time.monotonic() - start) * 1000)
-    except Exception:
+    """except Exception:"""
+        """return None"""
+    except Exception as e:
+        print(f"Connection test failed: {type(e).__name__}: {e}")
         return None
     return None
 
@@ -69,11 +72,15 @@ def test_one(node):
     try:
         proc = subprocess.Popen(
             [XRAY_BIN, "run", "-c", cfg_path],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            """stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,"""
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
         )
         time.sleep(1.0)  # let xray bind the inbound
         if proc.poll() is not None:
-            return None  # xray failed to start (bad config / unsupported)
+            """return None  # xray failed to start (bad config / unsupported)"""
+            stdout, stderr = proc.communicate()
+            print("XRAY ERROR:", stderr.decode(errors="replace"))
+            return None
         return _curl_through(port)
     finally:
         if proc and proc.poll() is None:
