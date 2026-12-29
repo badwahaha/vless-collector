@@ -7,3 +7,4 @@ https://raw.githubusercontent.com/Kolandone/v2raycollector/main/vless.txt
 https://raw.githubusercontent.com/mahsanet/MahsaFreeConfig/main/mci/sub_1.txt
 https://raw.githubusercontent.com/miladtahanian/V2RayCFGDumper/main/sub.txt
 https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt
+https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/vless.txt
