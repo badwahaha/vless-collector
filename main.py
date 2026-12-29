@@ -131,9 +131,9 @@ def main():
     live = tester.test_all(nodes)
     print(f"Working nodes: {len(live)} / {len(nodes)}")
     if not live:
-        print("No working nodes this run; publishing cleaned list without latency ranking.", file=sys.stderr)
-        # 把未测试通过的节点也写出去（按收集顺序）
-        live = [(node, 9999) for node in nodes]   # 9999 表示未测出延迟
+        # Don't clobber a good published list with an empty one.
+        print("No working nodes this run; keeping previous output.", file=sys.stderr)
+        return 1
     write_outputs(live)
     print(f"Wrote {OUT_SUB}, {OUT_PLAIN}, {README}")
     return 0
