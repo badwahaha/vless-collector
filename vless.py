@@ -105,11 +105,11 @@ def outbound(node):
     return {
         "protocol": "vless",
         "settings": {
-            "vnext": [{
-                "address": node["host"],
-                "port": node["port"],
-                "users": [user],
-            }]
+            "address": node["host"],
+            "port": node["port"],
+            "id": node["uuid"],
+            "encryption": p.get("encryption", "none"),
+            **({"flow": p["flow"]} if p.get("flow") else {}),
         },
         "streamSettings": stream,
     }
