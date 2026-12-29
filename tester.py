@@ -15,6 +15,18 @@ from concurrent.futures import ThreadPoolExecutor
 
 import vless
 
+import subprocess
+
+result = subprocess.run(
+    ["xray", "version"],
+    capture_output=True,
+    text=True
+)
+
+print("XRAY VERSION CHECK:")
+print(result.stdout)
+print(result.stderr)
+print("EXIT CODE:", result.returncode)
 XRAY_BIN = os.environ.get("XRAY_BIN", "xray")
 TEST_URL = "https://www.gstatic.com/generate_204"
 TIMEOUT = float(os.environ.get("TEST_TIMEOUT", "8"))
@@ -71,11 +83,15 @@ def test_one(node):
         proc = subprocess.Popen(
             [XRAY_BIN, "run", "-c", cfg_path],
             stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            text=True,
         )
         time.sleep(1.0)  # let xray bind the inbound
         if proc.poll() is not None:
-            stdout, stderr = proc.communicate()
-            print("XRAY ERROR:", stderr.decode(errors="replace"))
+            stdout, stderr = proc.communicate(timeout=2)
+        
+            print(f"XRAY EXIT CODE: {proc.returncode}")
+            print(f"XRAY STDOUT: {stdout[:3000]}")
+            print(f"XRAY STDERR: {stderr[:3000]}")
             return None
         return _curl_through(port)
     finally:
