@@ -4,8 +4,8 @@ Auto-collected **VLESS** configs, deduplicated, cleaned, and **tested through xr
 so only nodes that actually pass traffic are published. Updates every hour via
 GitHub Actions.
 
-**Last update:** 2026-12-30 22:27 UTC
-**Working nodes:** 533  |  **Fastest:** 55 ms
+**Last update:** 2026-12-31 00:27 UTC
+**Working nodes:** 554  |  **Fastest:** 34 ms
 
 ## Subscription
 
